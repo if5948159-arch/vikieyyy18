@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vicky's student portfolio — Electrical, Electronics and Engineering.">
+  <meta name="theme-color" content="#f5f2e9">
+  <title>Vicky | Student Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f5f2e9;--ink:#171715;--rust:#93451d;--line:#d9d0c1;--muted:#655f56}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:25px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit}
+    a:focus-visible{outline:2px solid var(--rust);outline-offset:5px}
+    .site-header{position:absolute;top:0;left:0;width:100%;z-index:2;padding:27px 5%}
+    .brand{display:flex;align-items:center;justify-content:center;width:43px;height:43px;margin:auto;border:3px double var(--rust);border-radius:50%;background:var(--rust);color:var(--paper);font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic;text-decoration:none;transform:rotate(-8deg)}
+    .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:105px 22px 55px;position:relative;overflow:hidden;isolation:isolate;background:#eee9df}
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 78% 22%,rgba(147,69,29,.13),transparent 36%),linear-gradient(90deg,rgba(245,242,233,.96),rgba(245,242,233,.72));z-index:-1}
+    .hero:after{content:"";position:absolute;width:min(58vw,620px);height:min(58vw,620px);right:-12%;bottom:-25%;border:1px solid rgba(147,69,29,.2);border-radius:50%;z-index:-1}
+    .hero-inner{width:100%;max-width:920px;position:relative}
+    .home-kicker,.eyebrow{color:var(--rust);font-size:11px;text-transform:uppercase;letter-spacing:.22em;font-weight:600}
+    .home-kicker{margin:0 0 28px}
+    .home-rule{display:block;width:42px;height:1px;background:var(--rust);margin:0 auto 26px}
+    .home-caption{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 0}
+    .hero h1{font-family:"Cormorant Garamond",serif;font-size:clamp(58px,8vw,104px);font-weight:500;line-height:1.04;letter-spacing:-.045em;margin:0 0 22px}
+    .hello{font-style:italic;font-weight:400}
+    .name{color:var(--rust);position:relative;display:inline-block;white-space:nowrap;padding:0 .09em}
+    .name:after{content:"";position:absolute;inset:-.11em -.14em -.08em -.14em;border:2px solid var(--ink);border-radius:51% 48% 52% 47%;transform:rotate(-8deg);pointer-events:none}
+    .name:before{content:"";position:absolute;width:13px;border-top:1.5px solid var(--ink);top:-.19em;left:28%;transform:rotate(-8deg)}
+    .hero-description{max-width:560px;margin:0 auto;font-size:clamp(16px,1.65vw,19px);line-height:1.7;letter-spacing:-.025em}
+    .hero-link{display:inline-block;margin-top:65px;color:var(--rust);font-family:"Cormorant Garamond",serif;font-size:19px;font-style:italic;text-decoration:none}
+    .hero-link:after{content:"";display:block;width:55px;height:7px;margin:2px auto 0;border-top:1px solid var(--rust);border-radius:50%;transform:rotate(-5deg)}
+    .section{max-width:1100px;margin:auto;padding:105px 35px;border-top:1px solid var(--line)}
+    .eyebrow{margin:0 0 18px;letter-spacing:.2em}
+    h2{font-family:"Cormorant Garamond",serif;font-size:clamp(45px,6vw,73px);font-weight:500;letter-spacing:-.045em;line-height:1;margin:0 0 30px}
+    h3{font-family:"Cormorant Garamond",serif;font-size:31px;font-weight:600;line-height:1.1;margin:0 0 12px}
+    p{line-height:1.75}
+    .lead{font-size:18px;max-width:690px;margin:0;color:#292723}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:9%;align-items:start}
+    .detail{border-top:1px solid var(--line);padding-top:22px}
+    .detail p,.learning-card p,.project-card p{color:var(--muted);font-size:15px;margin:0}
+    .journey-list{list-style:none;margin:0;padding:0}
+    .journey-list li{display:grid;grid-template-columns:95px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+    .journey-list li:last-child{border-bottom:1px solid var(--line)}
+    .step{color:var(--rust);font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px}
+    .journey-list strong{font-size:15px;font-weight:600}
+    .journey-list p{font-size:14px;color:var(--muted);margin:5px 0 0}
+    .learning-grid,.project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:42px}
+    .learning-card,.project-card{border:1px solid var(--line);padding:32px;min-height:225px;transition:transform .2s ease,border-color .2s ease}
+    .learning-card:hover,.project-card:hover{transform:translateY(-4px);border-color:var(--rust)}
+    .card-number{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:20px;color:var(--rust);display:block;margin-bottom:36px}
+    .project-card{min-height:215px}
+    .project-card h3{margin-top:36px}
+    .placeholder{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--rust);font-weight:600}
+    .contact{padding-bottom:125px}
+    .contact h2{max-width:740px}
+    .contact-details{display:flex;gap:50px;flex-wrap:wrap;margin-top:50px}
+    .contact-details div{border-top:1px solid var(--line);padding-top:15px;min-width:230px}
+    .contact-details span{display:block;color:var(--rust);font-size:11px;text-transform:uppercase;letter-spacing:.16em;margin-bottom:11px}
+    .contact-details strong{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+    .contact-details a{text-decoration-thickness:1px;text-underline-offset:4px}
+    footer{border-top:1px solid var(--line);padding:28px 35px;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:700px){
+      .hero{min-height:100svh}
+      .hero h1{font-size:clamp(55px,12vw,82px)}
+      .hero-description{max-width:430px}
+      .section{padding:76px 24px}
+      .two-col,.learning-grid,.project-grid{grid-template-columns:1fr;gap:28px}
+      .learning-grid,.project-grid{margin-top:32px}
+      .learning-card,.project-card{min-height:0}
+      .contact{padding-bottom:90px}
+    }
+    @media(max-width:430px){
+      .hero h1{font-size:clamp(48px,11.7vw,60px)}
+      .hero-link{margin-top:52px}
+      .journey-list li{grid-template-columns:65px 1fr;gap:12px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Vicky, back to top">V</a>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <span class="home-rule" aria-hidden="true"></span>
+        <p class="home-kicker">Electrical engineering portfolio</p>
+        <h1 id="hero-title"><span class="hello">Hello,</span> I am <span class="name">Vicky!</span></h1>
+        <p class="hero-description">A first-year diploma student pursuing Electrical, Electronics and Engineering, curious to learn how ideas become practical solutions.</p>
+        <p class="home-caption">Curiosity · Practice · Progress</p>
+        <a class="hero-link" href="#about">Explore my journey</a>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title">
+      <p class="eyebrow">01 / Introduction</p>
+      <div class="two-col">
+        <h2 id="about-title">Learning with purpose.</h2>
+        <div>
+          <p class="lead">I’m at the beginning of my engineering journey, building a foundation in electrical and electronics concepts through my diploma studies.</p>
+          <p>This portfolio is a place to share what I’m learning, the projects I take on, and the direction I hope to grow in as I develop my skills.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section" aria-labelledby="education-title">
+      <p class="eyebrow">02 / Education</p>
+      <div class="two-col">
+        <h2 id="education-title">A foundation in engineering.</h2>
+        <div class="detail">
+          <h3>First-year diploma student</h3>
+          <p>Pursuing Electrical, Electronics and Engineering. I’m currently focused on learning the fundamentals and developing the habits of careful, practical problem-solving.</p>
+          <p><em>Institution and expected completion date can be added here when you’re ready to share them.</em></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey" class="section" aria-labelledby="journey-title">
+      <p class="eyebrow">03 / Student journey</p>
+      <div class="two-col">
+        <div>
+          <h2 id="journey-title">The journey so far.</h2>
+          <p>An early-career portfolio is a work in progress. These are the priorities shaping mine right now.</p>
+        </div>
+        <ol class="journey-list">
+          <li><span class="step">01</span><div><strong>Build the basics</strong><p>Strengthen my understanding of core electrical and electronics principles.</p></div></li>
+          <li><span class="step">02</span><div><strong>Learn by doing</strong><p>Look for opportunities to apply classroom learning through practical exercises and future projects.</p></div></li>
+          <li><span class="step">03</span><div><strong>Grow toward a career</strong><p>Develop technical confidence, teamwork, and a thoughtful approach to engineering challenges.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="learning" class="section" aria-labelledby="learning-title">
+      <p class="eyebrow">04 / Current learning</p>
+      <h2 id="learning-title">Areas I’m exploring.</h2>
+      <p class="lead">These are learning interests, not claims of professional expertise.</p>
+      <div class="learning-grid">
+        <article class="learning-card"><span class="card-number">01</span><h3>Electrical fundamentals</h3><p>Building an understanding of circuits, electrical principles, and the way systems work.</p></article>
+        <article class="learning-card"><span class="card-number">02</span><h3>Electronics fundamentals</h3><p>Exploring components, circuit behavior, and the role electronics play in everyday technology.</p></article>
+        <article class="learning-card"><span class="card-number">03</span><h3>Practical thinking</h3><p>Learning to approach problems methodically, ask good questions, and test ideas with care.</p></article>
+        <article class="learning-card"><span class="card-number">04</span><h3>Professional growth</h3><p>Developing communication, collaboration, and a willingness to keep learning.</p></article>
+      </div>
+    </section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title">
+      <p class="eyebrow">05 / Projects</p>
+      <h2 id="projects-title">Work in progress.</h2>
+      <p class="lead">As I complete coursework and hands-on projects, I’ll add them here with a clear description of my role, process, and what I learned.</p>
+      <div class="project-grid">
+        <article class="project-card"><span class="placeholder">Future project placeholder</span><h3>Project to be added</h3><p>Add a real project overview, tools used, and key learning once completed.</p></article>
+        <article class="project-card"><span class="placeholder">Future project placeholder</span><h3>Project to be added</h3><p>Add another completed project or practical exercise here when available.</p></article>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <p class="eyebrow">06 / Contact</p>
+      <h2 id="contact-title">Let’s start a conversation.</h2>
+      <p class="lead">I’m interested in opportunities to learn, contribute, and grow in electrical and electronics engineering. Feel free to get in touch.</p>
+      <div class="contact-details">
+        <div><span>Email</span><strong><a href="mailto:bairadasu143vicky@gmail.com">bairadasu143vicky@gmail.com</a></strong></div>
+        <div><span>Professional profile</span><strong>LinkedIn / portfolio link can be added here</strong></div>
+      </div>
+    </section>
+  </main>
+  <footer>Vicky · Electrical, Electronics and Engineering Student</footer>
+</body>
+</html>
